@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مینۆی خواردنگە</title>
+    <style>
+        /* ستایلی گشتی */
+        body {
+            font-family:K24KurdishLight-Light;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background-color: #0fff4f;
+            color: rgb(0, 0, 0);
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 { margin: 0; font-size: 2.5rem; }
+        p.subtitle { opacity: 0.8; }
+
+        /* بەشی مینۆ */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 450px;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #888;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .card-title h3 {
+            margin: 0;
+            font-size: 1.2rem;
+            color: #e67e22;
+        }
+
+        .price {
+            background: #27ae60;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+
+        .description {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Responsive بۆ مۆبایل */
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+        }
+        .search-container {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+#searchInput {
+    width: 60%;
+    padding: 12px 20px;
+    font-size: 16px;
+    border: 2px solid #ddd;
+    border-radius: 25px;
+    outline: none;
+    transition: 0.3s;
+    font-family: 'Segoe UI', Tahoma; /* بۆ ئەوەی فۆنتەکەی لەگەڵ کوردی بگونجێت */
+}
+
+#searchInput:focus {
+    border-color: #e67e22; /* ڕەنگەکەی دەگۆڕێت کاتێک کلیکی تێدا دەکەیت */
+    box-shadow: 0 0 8px rgba(230, 126, 34, 0.2);
+}
+/* ستایلی پۆپ-ئەپەکە */
+.modal {
+  display: none; /* لە سەرەتادا شاراوەیە */
+  position: fixed;
+  z-index: 1000;
+  padding-top: 100px;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.9); /* ڕەنگی ڕەشی نیمچە ڕوون */
+}
+
+/* وێنە گەورەکە لە ناو پۆپ-ئەپەکە */
+.modal-content {
+  margin: auto;
+  display: block;
+  width: 80%;
+  max-width: 700px;
+  border-radius: 10px;
+}
+
+/* دوگمەی داخستن (X) */
+.close {
+  position: absolute;
+  top: 15px;
+  right: 35px;
+  color: #f1f1f1;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+}
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="search-container">
+    <input type="text" id="searchInput" placeholder="بگەڕێ بۆ خواردنی دڵخوازت...">
+</div>
+        <h1>خواردنگەی بەخۆم</h1>
+        <p class="subtitle">باشترین خواردنە کوردی و بیانییەکان لێرە بچێژە</p>
+    </header>
+
+    <div class="card">
+    <img src="vegetarian-pizza.jpg" alt="پیتزای مەرغەریتا" class="card-img">
+    <div class="card-content">
+        <div class="card-title">
+            <h3>پیتزای مەرغەریتا</h3>
+            <span class="price">٨,٥٠٠ د.ک</span>
+        </div>
+        <p class="description">هەویری تازە، سۆسی تەماتەی تایبەت و پەنیری مۆزارێلا.</p>
+    </div>
+</div>
+        <div class="card">
+            <div class="card-img">وێنەی کباب</div>
+            <div class="card-content">
+                <div class="card-title">
+                    <h3>کبابی کوردی</h3>
+                    <span class="price">١٢,٠٠٠ د.ک</span>
+                </div>
+                <p class="description">گۆشتی بەرخی تازە، برنجی کوردی، سەوزە و نانی گەرم.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img">وێنەی بەرگر</div>
+            <div class="card-content">
+                <div class="card-title">
+                    <h3>چیزبەرگر</h3>
+                    <span class="price">٦,٠٠٠ د.ک</span>
+                </div>
+                <p class="description">گۆشتی مانگا، پەنیری چێدەر، کاهوو، تەماتە و سۆسی ماڵەوە.</p>
+            </div>
+        </div>
+    </div>
+</div>
+<script>src="menu.js"</script>
+<div id="myModal" class="modal">
+  <span class="close">&times;</span>
+  <img class="modal-content" id="img01">
+  <div id="caption"></div>
+</div>
+
+
+</body>
+</html>
